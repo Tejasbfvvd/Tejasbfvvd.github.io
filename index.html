@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tejas | Dev & Creator Links</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0d14;
+      --card: rgba(255, 255, 255, 0.05);
+      --card-hover: rgba(255, 255, 255, 0.1);
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f5f7ff;
+      --muted: #9aa3b8;
+      --accent: #6c5ce7;
+      --accent-2: #00cec9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(108, 92, 231, 0.25), transparent 40%),
+        radial-gradient(circle at 80% 85%, rgba(0, 206, 201, 0.18), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 40px 18px 60px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+    }
+
+    .profile {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      display: grid;
+      place-items: center;
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 12px 32px rgba(108, 92, 231, 0.35);
+      border: 3px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #a8f5f0;
+      background: rgba(0, 206, 201, 0.14);
+      border: 1px solid rgba(0, 206, 201, 0.3);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 1.7rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .handle {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-top: 4px;
+    }
+
+    .bio {
+      margin-top: 12px;
+      color: #d6dcf0;
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+
+    .section-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin: 24px 0 12px;
+    }
+
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .link-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      color: var(--text);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 18px;
+      backdrop-filter: blur(12px);
+      transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .link-card:hover {
+      transform: translateY(-2px);
+      background: var(--card-hover);
+      border-color: rgba(108, 92, 231, 0.65);
+    }
+
+    .link-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .link-title {
+      font-weight: 600;
+      font-size: 0.98rem;
+    }
+
+    .link-sub {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .arrow {
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .service-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .service-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .service-price {
+      color: #a8f5f0;
+      font-weight: 700;
+      font-size: 1rem;
+      margin-top: 6px;
+    }
+
+    .service-note {
+      color: var(--muted);
+      font-size: 0.78rem;
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    .cta-btn {
+      display: block;
+      width: 100%;
+      margin-top: 22px;
+      padding: 15px;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: #fff;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), #4c8bf5);
+      box-shadow: 0 10px 26px rgba(108, 92, 231, 0.35);
+      transition: transform 0.16s ease, opacity 0.16s ease;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.95;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.78rem;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="profile">
+      <div class="avatar" id="avatar">TJ</div>
+      <div class="badge" id="badge">Open for Commissions</div>
+      <h1 id="name">Tejas</h1>
+      <p class="handle" id="handle">@tejasbuilds</p>
+      <p class="bio" id="bio">I build clean link-in-bio pages, mini websites, and Discord bots for creators & small brands. Fast text-only delivery via UPI.</p>
+    </section>
+
+    <h2 class="section-title">Quick Links</h2>
+    <section class="links" id="links"></section>
+
+    <h2 class="section-title">Services & Pricing</h2>
+    <section class="services" id="services"></section>
+
+    <a class="cta-btn" id="cta" href="https://instagram.com" target="_blank" rel="noopener">
+      DM Tejas to Order
+    </a>
+
+    <footer id="footer">Built by Tejas • Fast UPI Checkout</footer>
+  </main>
+
+  <script>
+    // ==========================================
+    // EDIT ONLY THIS SECTION FOR EACH CLIENT!
+    // ==========================================
+    const CONFIG = {
+      avatarText: "TJ",
+      badge: "Open for Commissions",
+      name: "Tejas",
+      handle: "@tejasbuilds",
+      bio: "I build clean link-in-bio pages, mini websites, and Discord bots for creators & small brands. Fast text-only delivery via UPI.",
+      ctaText: "DM Tejas to Order",
+      ctaUrl: "https://instagram.com/",
+      footer: "Built by Tejas • Clean code, fast delivery",
+      links: [
+        { title: "Sample Projects", subtitle: "Websites, scripts & Discord bots", url: "https://github.com/Tejasbfvvd" },
+        { title: "Instagram", subtitle: "DM me for quick orders", url: "https://instagram.com/" },
+        { title: "Discord", subtitle: "Bot setups & server commissions", url: "https://discord.com/" },
+        { title: "YouTube", subtitle: "Demos & mini builds", url: "https://youtube.com/" }
+      ],
+      services: [
+        { name: "Link-in-Bio Page", price: "₹300", note: "Mobile-ready, custom colors, hosted free" },
+        { name: "Mini Portfolio Site", price: "₹700", note: "Home, about, projects & contact links" },
+        { name: "Discord Server Setup", price: "₹300", note: "Channels, roles, rules & auto-mod" },
+        { name: "Custom Discord Bot", price: "₹500", note: "Welcome msgs, info & custom commands" }
+      ]
+    };
+
+    document.title = CONFIG.name + " | Bio & Portfolio";
+    document.getElementById("avatar").textContent = CONFIG.avatarText;
+    document.getElementById("badge").textContent = CONFIG.badge;
+    document.getElementById("name").textContent = CONFIG.name;
+    document.getElementById("handle").textContent = CONFIG.handle;
+    document.getElementById("bio").textContent = CONFIG.bio;
+    document.getElementById("cta").textContent = CONFIG.ctaText;
+    document.getElementById("cta").href = CONFIG.ctaUrl;
+    document.getElementById("footer").textContent = CONFIG.footer;
+
+    const linksEl = document.getElementById("links");
+    CONFIG.links.forEach((item) => {
+      const a = document.createElement("a");
+      a.className = "link-card";
+      a.href = item.url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.innerHTML = `
+        <div class="link-left">
+          <span class="link-title"></span>
+          <span class="link-sub"></span>
+        </div>
+        <span class="arrow">→</span>
+      `;
+      a.querySelector(".link-title").textContent = item.title;
+      a.querySelector(".link-sub").textContent = item.subtitle;
+      linksEl.appendChild(a);
+    });
+
+    const servicesEl = document.getElementById("services");
+    CONFIG.services.forEach((svc) => {
+      const card = document.createElement("div");
+      card.className = "service-card";
+      card.innerHTML = `
+        <div class="service-name"></div>
+        <div class="service-price"></div>
+        <div class="service-note"></div>
+      `;
+      card.querySelector(".service-name").textContent = svc.name;
+      card.querySelector(".service-price").textContent = svc.price;
+      card.querySelector(".service-note").textContent = svc.note;
+      servicesEl.appendChild(card);
+    });
+  </script>
+</body>
+</html>
