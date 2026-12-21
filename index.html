@@ -942,17 +942,18 @@
 
       <ul class="sheet-list" id="sheetFeatures"></ul>
 
-      <p class="sheet-msg-label">Ready-to-send order message</p>
+      <p class="sheet-msg-label" id="sheetMsgLabel">Ready-to-send order message</p>
       <div class="sheet-msg" id="sheetMsg"></div>
 
       <div class="sheet-actions">
-        <button class="btn-primary" id="copyOrderBtn" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-          <span>Copy message</span>
-        </button>
-        <a class="btn-secondary" id="sheetLinkBtn" href="https://www.youtube.com/@Tejas-o9h" target="_blank" rel="noopener">
-          <span>YouTube</span>
+        <a class="btn-primary" id="sheetEmailBtn" href="mailto:bosswmogul@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          <span>Send email</span>
         </a>
+        <button class="btn-secondary" id="copyOrderBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          <span>Copy</span>
+        </button>
       </div>
     </div>
   </div>
@@ -973,7 +974,8 @@
       name: "Tejas",
       handle: "@tejasbuilds",
       bio: "Building clean link-in-bio pages, mini portfolio sites, and Discord bots for creators & small brands. Fast text-only delivery via UPI.",
-      primaryUrl: "https://www.youtube.com/@Tejas-o9h",
+      primaryUrl: "mailto:bosswmogul@gmail.com",
+      email: "bosswmogul@gmail.com",
       youtubeUrl: "https://www.youtube.com/@Tejas-o9h",
       footer: "Built by Tejas · Hosted on GitHub Pages",
       links: [
@@ -1128,7 +1130,9 @@
     const sheetTitle = document.getElementById("sheetTitle");
     const sheetPrice = document.getElementById("sheetPrice");
     const sheetFeatures = document.getElementById("sheetFeatures");
+    const sheetMsgLabel = document.getElementById("sheetMsgLabel");
     const sheetMsg = document.getElementById("sheetMsg");
+    const sheetEmailBtn = document.getElementById("sheetEmailBtn");
     const copyOrderBtn = document.getElementById("copyOrderBtn");
     let currentOrderMessage = "";
     let lastFocused = null;
@@ -1145,8 +1149,12 @@
         sheetFeatures.appendChild(li);
       });
       currentOrderMessage = `Hi ${CONFIG.name}! I'd like to order a ${svc.name} (${svc.price}). Here are my details / links: `;
+      sheetMsgLabel.textContent = `Message to ${CONFIG.email}`;
       sheetMsg.textContent = currentOrderMessage;
-      copyOrderBtn.innerHTML = `${ICONS.copy}<span>Copy message</span>`;
+      const subject = encodeURIComponent(`Build Request: ${svc.name} (${svc.price})`);
+      const body = encodeURIComponent(currentOrderMessage);
+      sheetEmailBtn.href = `mailto:${CONFIG.email}?subject=${subject}&body=${body}`;
+      copyOrderBtn.innerHTML = `${ICONS.copy}<span>Copy</span>`;
 
       backdrop.classList.add("open");
       backdrop.setAttribute("aria-hidden", "false");
@@ -1197,9 +1205,9 @@
 
     copyOrderBtn.addEventListener("click", async () => {
       await copyText(currentOrderMessage, "Order message copied");
-      copyOrderBtn.innerHTML = `${ICONS.check}<span>Copied!</span>`;
+      copyOrderBtn.innerHTML = `${ICONS.check}<span>Copied</span>`;
       setTimeout(() => {
-        copyOrderBtn.innerHTML = `${ICONS.copy}<span>Copy message</span>`;
+        copyOrderBtn.innerHTML = `${ICONS.copy}<span>Copy</span>`;
       }, 1800);
     });
 
